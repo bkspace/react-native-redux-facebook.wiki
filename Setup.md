@@ -69,3 +69,37 @@
                                                      annotation:annotation];
 }
 ```
+
+## Android
+* `rm -r android/build`
+* In android/src/main/res/values/strings.xml, ensure the project name is correct:
+```
+  <resources>
+    <string name="app_name"><-newAppName-></string>
+    <string name="facebook_app_id"><-facebookAppId--></string>
+  </resources>
+```
+* In android/src/main/AndroidManifest.xml, ensure the 'package' property is the same as the package of the MainActivity.java file.
+* In MainActivity.java:
+  * Ensure you have an instance variable: `CallbackManager mCallbackManager;`.
+  * Ensure in getPackages():
+    * You are creating a callback: `mCallbackManager = new CallbackManager.Factory().create();`
+    * The rnpm link has worked correctly and you have no duplicate entries in the list.
+  * Ensure you have setup an Activity Result Listener, that calls the callback's (you created above) activity result method.
+
+    ```
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        mCallbackManager.onActivityResult(requestCode, resultCode, data);
+    }
+   ```
+  * Ensure you are initialising the FacebookSdk.
+
+    ```
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        FacebookSdk.sdkInitialize(getApplicationContext());
+    }
+    ```
