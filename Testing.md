@@ -1,4 +1,4 @@
-### Testing
+# Testing
 
 ```
 require('babel-core/register')({
