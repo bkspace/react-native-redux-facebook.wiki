@@ -86,20 +86,14 @@
     * You are creating a callback: `mCallbackManager = new CallbackManager.Factory().create();`
     * The rnpm link has worked correctly and you have no duplicate entries in the list.
   * Ensure you have setup an Activity Result Listener, that calls the callback's (you created above) activity result method.
-
-    ```
-    @Override
+    ```@Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         mCallbackManager.onActivityResult(requestCode, resultCode, data);
     }
-   ```
-  * Ensure you are initialising the FacebookSdk.
-
-    ```
-    @Override
+  * Ensure you are initialising the FacebookSdk.=
+    ```@Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         FacebookSdk.sdkInitialize(getApplicationContext());
     }
-    ```
